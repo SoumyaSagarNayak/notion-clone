@@ -8,6 +8,8 @@ export const setClerkAuth = (authInstance) => {
   clerkAuthInstance = authInstance;
 };
 
+const BASE_URL = import.meta.env.VITE_API_URL || "";
+
 // Generic authenticated fetch helper
 const fetchClient = async (url, options = {}) => {
   const headers = {
@@ -26,7 +28,7 @@ const fetchClient = async (url, options = {}) => {
     }
   }
 
-  const res = await fetch(url, {
+  const res = await fetch(`${BASE_URL}${url}`, {
     ...options,
     headers,
   });
