@@ -34,3 +34,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local env files
+.env
+
+# SQLite local databases
+*.db
+s_notion.db
+
+# Vite build outputs
+/dist

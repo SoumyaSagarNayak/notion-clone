@@ -1,92 +1,101 @@
-# Zotion
+# S-Notion 🚀
 
-This project is a simplified clone of the popular productivity application, Notion. It's designed to replicate some of the core features of Notion, providing a platform where users can create, edit, and organize their notes in a flexible and intuitive interface.
+S-Notion is a fully responsive, simplified clone of the popular productivity application Notion. This project is built using a modern **React (Vite) + Express (Node.js) + SQLite3** stack, utilizing **Clerk** for user authentication and session management.
 
-It uses Convex as the backend, which is a real-time database that allows for instant data updates. The application also uses Edgestore, a distributed key-value store, to manage the images and files uploaded by the users. The user authentication is handled by Clerk, a secure and scalable user authentication API.
+---
 
-## Live
+## 🎨 Features
 
-Zotion - [https://zotion-app.vercel.app/](https://zotion-app.vercel.app/)
+### 📝 Productivity & Organization
+- **Notion-Style Editor**: Rich-text editing powered by BlockNote.
+- **Hierarchical Document Navigation**: Infinite levels of children documents for nested, folders-style organization.
+- **Pin Favorites**: Quickly flag and access important notes directly from the navigation panel.
+- **Sidebar Layouts**: Fully responsive, collapsible navigation sidebar with smooth animations.
+- **Trash Can Management**: Soft delete trash system allowing document recovery or permanent cleanups.
+- **Drag and Drop Sorting**: Rearrange sidebar document hierarchies easily.
 
-## Features
+### 🖼️ User Customization
+- **Light & Dark Theme**: Sleek, premium dark mode using CSS variables.
+- **Document Icons**: Instantly customizable document emoji icons.
+- **Document Cover Images**: Apply cover colors or external image URLs to notes.
+- **Fonts & Visibility**: Toggle document settings dynamically (Font styles, Focus Mode, Table of Contents, Full Width).
 
-### Productivity and Organization
+### 🔒 Security & Sharing
+- **Clerk Auth Integration**: Secured routes with Clerk JWT verification token middlewares.
+- **Web Publishing**: Publicly publish documents to share notes on search-engine friendly public views.
 
-- 📝 Notion-style editor for seamless note-taking
-- 📂 Infinite children documents for hierarchical organization
-- 🖐️ Drag-and-drop reordering for intuitive file management
-- ⭐ Pin important documents for quick access
-- ➡️🔀⬅️ Expandable and fully collapsible sidebar for easy navigation
-- 🎨 Customizable icons for each document, updating in real-time
-- 🗑️ Trash can with soft delete and file recovery options
+---
 
-### User Experience
+## 🛠️ Technology Stack
 
-- 🌓 Light and Dark mode to suit preferences
-- 📱 Full mobile responsiveness for productivity on the go
-- 🛬 Landing page for a welcoming user entry point
-- 🖼️ Cover image for each document to add a personal touch
+- **Frontend**: React (Vite, CSS Modules, Tailwind v4, Lucide React, Zustand for reactivity updates)
+- **Backend**: Node.js + Express
+- **Database**: SQLite3 (for robust, self-contained local storage)
+- **Auth**: Clerk (React SDK + Express Middleware)
 
-### Data Management
+---
 
-- 🔄 Real-time database for instant data updates
-- 📤📥 File upload, deletion, and replacement options
+## ⚙️ Environment Variables
 
-### Security and Sharing
+Create a `.env` file in the root directory:
 
-- 🔐 Authentication to secure notes
-- 🌍 Option to publish your note to the web for sharing
+```env
+# Clerk Auth Keys
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
 
-## Technologies
-
-![NextJS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)
-![Shadcn-ui](https://img.shields.io/badge/shadcn/ui-000000.svg?style=for-the-badge&logo=shadcn/ui&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?style=for-the-badge&logo=TypeScript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC.svg?style=for-the-badge&logo=Tailwind-CSS&logoColor=white)
-![Clerk](https://img.shields.io/badge/Clerk-6C47FF.svg?style=for-the-badge&logo=Clerk&logoColor=white)
-![Convex](https://img.shields.io/badge/Convex-ee342f.svg?style=for-the-badge&logo=Convex&logoColor=white)
-![Edgestore](https://img.shields.io/badge/Edgestore-a57fff.svg?style=for-the-badge&logo=Edgestore&logoColor=white)
-![Blocknote](https://img.shields.io/badge/Blocknote-ff8c00.svg?style=for-the-badge&logo=Blocknote&logoColor=white)
-![dnd-kit](https://img.shields.io/badge/dnd--kit-000000?style=for-the-badge&logo=react&logoColor=white)
-
-## Installation
-
-1. Clone the repository
-2. Install the dependencies
-
+# Server configuration
+PORT=3001
 ```
+
+---
+
+## 🚀 Running Locally
+
+### 1. Install Dependencies
+```bash
 npm install
 ```
 
-3. Set up the environment variables
-
-```
-CONVEX_DEPLOYMENT=
-NEXT_PUBLIC_CONVEX_URL=
-CLERK_JWT_ISSUER_DOMAIN=
-
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
-CLERK_SECRET_KEY=
-
-EDGE_STORE_ACCESS_KEY=
-EDGE_STORE_SECRET_KEY=
-
-// for deploying
-CONVEX_DEPLOY_KEY=
-```
-
-4. Run Convex
-
-```
-npx convex dev
-```
-
-5. Run the development server
-
-```
+### 2. Start Developer Mode
+This executes Vite (port 3000) and Nodemon (port 3001) concurrently:
+```bash
 npm run dev
 ```
 
-## Acknowledgements
+### 3. Build & Run Production Bundle
+Compiles Vite static assets and runs the Express server hosting them:
+```bash
+npm run build
+node server/server.js
+```
+The application will be served completely on: **`http://localhost:3001`**
 
-[CodewithAntonio](https://www.youtube.com/@codewithantonio)
+---
+
+## 📂 File Structure
+
+```
+notion-clone/
+├── public/                 # Static assets (images, logos, SVGs)
+├── server/                 # Express backend server
+│   ├── db.js               # SQLite database setup and wrapper methods
+│   └── server.js           # REST API routes and Clerk auth middlewares
+├── src/                    # Vite React client source code
+│   ├── components/         # Reusable page components
+│   ├── hooks/              # Custom React hooks (Theme, settings, lifecycle)
+│   ├── lib/                # API helpers and Zustand store configurations
+│   ├── pages/              # Main route views
+│   ├── App.jsx             # Main layout routing
+│   └── index.css           # Global Tailwind and base CSS variables
+├── index.html              # Main Vite document entry
+├── vite.config.js          # Vite configs and proxy settings
+└── package.json            # Configuration and concurrent scripts
+```
+
+---
+
+## 💡 Acknowledgements
+
+Original project inspired by [CodewithAntonio](https://www.youtube.com/@codewithantonio).
