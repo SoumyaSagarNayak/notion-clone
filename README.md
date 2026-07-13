@@ -40,7 +40,7 @@ S-Notion is a fully responsive, simplified clone of the popular productivity app
 Create a `.env` file in the root directory:
 
 ```env
-# Clerk Auth Keys
+# Clerk Auth Keys (matching frontend and backend)
 VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_SECRET_KEY=sk_test_...
@@ -65,12 +65,40 @@ npm run dev
 ```
 
 ### 3. Build & Run Production Bundle
-Compiles Vite static assets and runs the Express server hosting them:
+Compiles Vite static assets and runs the Express server hosting them locally:
 ```bash
 npm run build
 node server/server.js
 ```
 The application will be served completely on: **`http://localhost:3001`**
+
+---
+
+## ☁️ Production Deployment (Decoupled Architecture)
+
+To run the frontend on a static host like **Vercel** and the backend on **Render**, follow these configuration steps:
+
+### 1. Backend on Render
+Deploy your Express server as a **Web Service**:
+- **Build Command**: `npm install`
+- **Start Command**: `node server/server.js`
+- **Environment Variables**:
+  - `CLERK_PUBLISHABLE_KEY`: *(Your Clerk Publishable Key)*
+  - `CLERK_SECRET_KEY`: *(Your Clerk Secret Key)*
+- **SQLite Database Persistence**:
+  - SQLite creates a local file `s_notion.db`. To persist data between deployments on Render, add a **Persistent Disk** in the Render settings.
+  - Set the disk **Mount Path** to `/data` and size to `1 GiB`.
+  - Add an environment variable `DB_PATH` on Render: `DB_PATH=/data/s_notion.db`. (The server checks for this variable to map the database path dynamically).
+
+### 2. Frontend on Vercel
+Deploy your client as a **Static Web Project**:
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variables**:
+  - `VITE_CLERK_PUBLISHABLE_KEY`: *(Your Clerk Publishable Key)*
+  - `VITE_API_URL`: `https://your-render-backend-url.onrender.com` (Directs frontend fetches to your Render endpoint)
+- **SPA Routing rewrites**:
+  - The [vercel.json](file:///d:/projects/notion-clone/vercel.json) file handles rewriting all routes to `index.html` to prevent Vercel 404 page reload errors.
 
 ---
 
@@ -81,7 +109,7 @@ notion-clone/
 ├── public/                 # Static assets (images, logos, SVGs)
 ├── server/                 # Express backend server
 │   ├── db.js               # SQLite database setup and wrapper methods
-│   └── server.js           # REST API routes and Clerk auth middlewares
+│   └── server.js           # REST API routes, CORS handling and Clerk middlewares
 ├── src/                    # Vite React client source code
 │   ├── components/         # Reusable page components
 │   ├── hooks/              # Custom React hooks (Theme, settings, lifecycle)
@@ -91,6 +119,7 @@ notion-clone/
 │   └── index.css           # Global Tailwind and base CSS variables
 ├── index.html              # Main Vite document entry
 ├── vite.config.js          # Vite configs and proxy settings
+├── vercel.json             # Vercel SPA routing rewrite configurations
 └── package.json            # Configuration and concurrent scripts
 ```
 
