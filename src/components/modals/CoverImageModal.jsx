@@ -140,7 +140,7 @@ export const CoverImageModal = () => {
                   className={cn(
                     "border-border h-14 w-full rounded-md border transition-transform hover:scale-105 hover:shadow-md",
                     coverImage.url === color &&
-                      "ring-primary ring-2 ring-offset-2",
+                    "ring-primary ring-2 ring-offset-2",
                   )}
                   style={{ background: color }}
                 />

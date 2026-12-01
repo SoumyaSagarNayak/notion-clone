@@ -81,9 +81,8 @@ export const PreviewPage = () => {
       </header>
       <Cover preview url={doc.coverImage} />
       <div
-        className={`mx-auto px-2 sm:px-6 md:px-0 ${
-          isFullWidth ? "md:w-[90%]" : "md:max-w-3xl lg:max-w-4xl"
-        }`}
+        className={`mx-auto px-2 sm:px-6 md:px-0 ${isFullWidth ? "md:w-[90%]" : "md:max-w-3xl lg:max-w-4xl"
+          }`}
       >
         <Toolbar
           preview

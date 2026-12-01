@@ -210,23 +210,23 @@ export const Item = ({
                   Last edited on{" "}
                   {updatedAt || createdAt
                     ? new Date(updatedAt ?? createdAt).toLocaleString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        hour12: true,
-                      })
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: true,
+                    })
                     : "..."}
                 </p>
                 <p className="text-muted-foreground/70">
                   Created on{" "}
                   {createdAt
                     ? new Date(createdAt).toLocaleString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })
                     : "..."}
                 </p>
               </div>
