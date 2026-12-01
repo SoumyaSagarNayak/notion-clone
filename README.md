@@ -125,6 +125,3 @@ notion-clone/
 
 ---
 
-## 💡 Acknowledgements
-
-Original project inspired by [CodewithAntonio](https://www.youtube.com/@codewithantonio).
