@@ -55,10 +55,10 @@ export const Cover = ({ url, preview }) => {
           <div className="h-full w-full" style={{ background: url }} />
         ))}
       {url && !preview && canHover && (
-        <div className="absolute right-5 bottom-5 flex items-center gap-x-2 opacity-0 group-hover:opacity-100">
+        <div className="absolute right-5 bottom-5 flex items-center gap-x-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <Button
-            onClick={() => coverImage.onReplace(url)}
-            className="text-muted-foreground dark:bg-dark dark:hover:bg-dark/80 text-xs"
+            onClick={() => coverImage.onReplace(url, params.documentId)}
+            className="text-muted-foreground dark:bg-dark dark:hover:bg-dark/80 text-xs transition-colors"
             variant="outline"
             size="sm"
           >
@@ -92,7 +92,7 @@ export const Cover = ({ url, preview }) => {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" alignOffset={7} sideOffset={5}>
-              <DropdownMenuItem onClick={() => coverImage.onReplace(url)}>
+              <DropdownMenuItem onClick={() => coverImage.onReplace(url, params.documentId)}>
                 <ImageIcon className="mr-2 h-4 w-4" />
                 Change cover
               </DropdownMenuItem>

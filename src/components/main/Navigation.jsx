@@ -111,7 +111,7 @@ export const Navigation = () => {
   // key binds effects
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.ctrlKey && e.key === "\\") {
+      if ((e.ctrlKey || e.metaKey) && e.key === "\\") {
         e.preventDefault();
         isCollapsed ? resetWidth() : collapse();
       }
@@ -123,7 +123,7 @@ export const Navigation = () => {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "F") {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "f") {
         e.preventDefault();
         setFocusMode(!focusMode);
       }
@@ -215,12 +215,19 @@ export const Navigation = () => {
 
   return (
     <>
+      {isMobile && !isCollapsed && (
+        <div
+          onClick={collapse}
+          className="fixed inset-0 z-250 bg-black/30 backdrop-blur-[1px] transition-opacity"
+          aria-hidden="true"
+        />
+      )}
       <aside
         ref={sidebarRef}
         className={cn(
-          "group/sidebar bg-secondary relative z-300 flex h-full w-60 flex-col overflow-hidden overflow-x-hidden pb-4",
+          "group/sidebar bg-secondary border-border/50 relative z-300 flex h-full w-60 flex-col overflow-hidden overflow-x-hidden border-r pb-3",
           isResetting && "transition-all duration-300 ease-in-out",
-          isMobile && "w-0",
+          isMobile && "fixed inset-y-0 left-0 w-0 shadow-xl",
         )}
       >
         <ActionTooltip label="Close sidebar (Ctrl + \)">
@@ -229,14 +236,14 @@ export const Navigation = () => {
             role="button"
             aria-label="Close sidebar"
             className={cn(
-              "text-muted-foreground absolute top-3 right-2 h-6 w-6 rounded-sm opacity-0 transition group-hover/sidebar:opacity-100 hover:bg-neutral-300 dark:hover:bg-neutral-600",
+              "text-muted-foreground absolute top-3 right-2 flex h-6 w-6 items-center justify-center rounded-md opacity-0 transition group-hover/sidebar:opacity-100 hover:bg-neutral-300 dark:hover:bg-neutral-600",
               isMobile && "opacity-100",
             )}
           >
-            <ChevronsLeft className="h-6 w-6" />
+            <ChevronsLeft className="h-5 w-5" />
           </div>
         </ActionTooltip>
-        <div>
+        <div className="shrink-0">
           <UserItem />
           <Item
             label="Search"
@@ -247,37 +254,41 @@ export const Navigation = () => {
           <Item label="Settings" icon={Settings} onClick={settings.onOpen} />
           <Item onClick={handleCreate} label="New page" icon={PlusCircle} />
         </div>
-        <div className="mt-4">
-          <div>
-            <ScrollableList>
+        <div className="mt-4 flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <ScrollableList className="max-h-full">
               <FavoritesList />
               <div>
-                <p className="text-muted-foreground/60 px-3 py-1 text-xs font-medium">
+                <p className="text-muted-foreground/60 px-3 py-1 text-xs font-medium tracking-wide uppercase">
                   Notes
                 </p>
                 <DocumentList />
               </div>
             </ScrollableList>
           </div>
-          <Item onClick={handleCreate} icon={Plus} label="Add a page" />
-          <Popover>
-            <PopoverTrigger className="mt-3 w-full">
-              <Item label="Trash" icon={Trash} />
-            </PopoverTrigger>
-            <PopoverContent
-              side={isMobile ? "bottom" : "right"}
-              className="w-72 p-0"
-              collisionPadding={16}
-            >
-              <TrashBox />
-            </PopoverContent>
-          </Popover>
+          <div className="shrink-0 pt-2">
+            <Item onClick={handleCreate} icon={Plus} label="Add a page" />
+            <Popover>
+              <PopoverTrigger className="mt-1 w-full">
+                <Item label="Trash" icon={Trash} />
+              </PopoverTrigger>
+              <PopoverContent
+                side={isMobile ? "bottom" : "right"}
+                className="w-72 p-0"
+                collisionPadding={16}
+              >
+                <TrashBox />
+              </PopoverContent>
+            </Popover>
+          </div>
         </div>
-        <div
-          onMouseDown={handleMouseDown}
-          onClick={resetWidth}
-          className="bg-primary/10 absolute top-0 right-0 h-full w-1 cursor-ew-resize opacity-0 transition group-hover/sidebar:opacity-100"
-        ></div>
+        {!isMobile && (
+          <div
+            onMouseDown={handleMouseDown}
+            onClick={resetWidth}
+            className="bg-primary/10 absolute top-0 right-0 h-full w-1 cursor-ew-resize opacity-0 transition group-hover/sidebar:opacity-100"
+          />
+        )}
       </aside>
       {isCollapsed && isDesktop && !focusMode && (
         <NavDrawer resetWidth={resetWidth} isMobile={isMobile} />

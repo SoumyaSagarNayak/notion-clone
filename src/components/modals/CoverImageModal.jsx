@@ -9,7 +9,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCoverImage } from "@/hooks/useCoverImage";
 import { api, useMutation } from "@/lib/api";
-import { useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -39,13 +39,16 @@ const COVER_COLORS = [
 ];
 
 export const CoverImageModal = () => {
-  const params = useParams();
-
+  const location = useLocation();
   const [urlInput, setUrlInput] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const update = useMutation(api.documents.update);
   const coverImage = useCoverImage();
+
+  const documentId =
+    coverImage.documentId ||
+    location.pathname.match(/^\/documents\/([^/]+)/)?.[1];
 
   const onClose = () => {
     setUrlInput("");
@@ -55,12 +58,12 @@ export const CoverImageModal = () => {
 
   const onSubmitLink = async (e) => {
     e.preventDefault();
-    if (!urlInput.trim()) return;
+    if (!urlInput.trim() || !documentId) return;
 
     setIsSubmitting(true);
     try {
       await update({
-        id: params.documentId,
+        id: documentId,
         coverImage: urlInput.trim(),
       });
       onClose();
@@ -72,10 +75,11 @@ export const CoverImageModal = () => {
   };
 
   const onSelectColor = async (color) => {
+    if (!documentId) return;
     setIsSubmitting(true);
     try {
       await update({
-        id: params.documentId,
+        id: documentId,
         coverImage: color,
       });
       onClose();
@@ -125,10 +129,12 @@ export const CoverImageModal = () => {
             </form>
           </TabsContent>
           <TabsContent value="colors">
-            <div className="grid grid-cols-4 gap-2 p-2">
+            <div className="grid grid-cols-4 gap-2 p-2 sm:grid-cols-5">
               {COVER_COLORS.map((color) => (
                 <button
                   key={color}
+                  type="button"
+                  aria-label={`Select cover ${color}`}
                   onClick={() => onSelectColor(color)}
                   disabled={isSubmitting}
                   className={cn(

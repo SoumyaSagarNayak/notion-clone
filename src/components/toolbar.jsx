@@ -83,7 +83,7 @@ export const Toolbar = ({ initialData, preview, editorFont }) => {
   };
 
   return (
-    <div className="group relative pl-12">
+    <div className="group relative pr-4 pl-4 sm:pl-8 md:pl-12">
       {!!initialData.icon && !preview && (
         <div
           className={cn(
@@ -118,7 +118,7 @@ export const Toolbar = ({ initialData, preview, editorFont }) => {
           {initialData.icon}
         </p>
       )}
-      <div className="flex items-center gap-x-1 py-2 group-hover:opacity-100 md:opacity-0">
+      <div className="flex items-center gap-x-1 py-2 transition-opacity duration-200 group-hover:opacity-100 md:opacity-0">
         {!initialData.icon && !preview && (
           <IconPicker asChild onChange={onIconSelect}>
             <Button
@@ -133,7 +133,7 @@ export const Toolbar = ({ initialData, preview, editorFont }) => {
         )}
         {!initialData.coverImage && !preview && (
           <Button
-            onClick={coverImage.onOpen}
+            onClick={() => coverImage.onOpen(initialData.id)}
             className="text-muted-foreground text-xs"
             variant="outline"
             size="sm"
@@ -159,7 +159,9 @@ export const Toolbar = ({ initialData, preview, editorFont }) => {
           "w-full resize-none bg-transparent font-bold wrap-break-word outline-hidden",
           "text-[#3F3F3F] placeholder:text-gray-300 disabled:cursor-default dark:text-[#CFCFCF]",
           !isEditing && "cursor-pointer",
-          initialData.smallText ? "text-4xl" : "text-5xl",
+          initialData.smallText
+            ? "text-2xl sm:text-3xl md:text-4xl"
+            : "text-3xl sm:text-4xl md:text-5xl",
         )}
       />
     </div>

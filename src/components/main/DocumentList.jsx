@@ -69,6 +69,8 @@ const SortableItem = ({
         expanded={expanded}
         isFavorite={document.isFavorite}
         onFavorite={() => onFavorite?.(document.id)}
+        createdAt={document.createdAt}
+        updatedAt={document.updatedAt}
         navDrawer={navDrawer}
       />
       {expanded && (

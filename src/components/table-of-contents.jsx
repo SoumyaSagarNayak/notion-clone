@@ -99,7 +99,7 @@ export const TableOfContents = ({ editor }) => {
 
   return (
     <div
-      className="fixed right-5 z-50 -translate-y-1/2"
+      className="fixed right-5 z-50 hidden -translate-y-1/2 lg:block"
       style={{ top: `${tocTop}%` }}
     >
       <Popover open={open} onOpenChange={setOpen}>

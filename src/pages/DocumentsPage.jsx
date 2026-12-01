@@ -25,24 +25,43 @@ export const DocumentsPage = () => {
   };
 
   return (
-    <div className="flex h-full flex-col items-center justify-center space-y-4">
+    <div className="flex h-full flex-col items-center justify-center space-y-5 px-4 text-center">
       <img
         src="/empty.svg"
         alt="empty"
-        className="size-75 dark:hidden"
+        className="size-52 sm:size-64 md:size-72 dark:hidden"
       />
       <img
         src="/empty-dark.svg"
         alt="empty"
-        className="hidden size-75 dark:block"
+        className="hidden size-52 sm:size-64 md:size-72 dark:block"
       />
-      <h2 className="text-lg font-medium">
-        Welcome to {user?.firstName}'s S-Notion
-      </h2>
-      <Button onClick={onCreate}>
+      <div className="space-y-1.5">
+        <h2 className="text-xl font-semibold tracking-tight">
+          Welcome to {user?.firstName ? `${user.firstName}'s` : "your"} S-Notion
+        </h2>
+        <p className="text-muted-foreground text-sm">
+          Capture your thoughts, organize projects, and share notes effortlessly.
+        </p>
+      </div>
+      <Button onClick={onCreate} className="transition-all">
         <PlusCircle className="mr-2 h-4 w-4" />
         Create a note
       </Button>
+      <div className="text-muted-foreground/70 hidden items-center gap-4 pt-2 text-xs md:flex">
+        <span>
+          <kbd className="bg-muted rounded border px-1.5 py-0.5 font-mono text-[10px]">
+            Ctrl + K
+          </kbd>{" "}
+          Quick search
+        </span>
+        <span>
+          <kbd className="bg-muted rounded border px-1.5 py-0.5 font-mono text-[10px]">
+            Ctrl + \
+          </kbd>{" "}
+          Toggle sidebar
+        </span>
+      </div>
     </div>
   );
 };

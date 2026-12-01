@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@clerk/clerk-react";
 import { useDocumentStore } from "@/hooks/useDocumentStore";
 
@@ -159,18 +159,23 @@ export function useQuery(apiFunction, args = {}) {
 }
 
 // Custom replacement hook for Convex useMutation
-export function useMutation(apiFunction) {
+export function useMutation(apiFunction, { skipRefresh = false } = {}) {
   const triggerSidebarRefresh = useDocumentStore((state) => state.triggerSidebarRefresh);
   const triggerTrashRefresh = useDocumentStore((state) => state.triggerTrashRefresh);
   const triggerFavoritesRefresh = useDocumentStore((state) => state.triggerFavoritesRefresh);
 
-  const mutate = async (args = {}) => {
-    const res = await apiFunction(args);
-    triggerSidebarRefresh();
-    triggerTrashRefresh();
-    triggerFavoritesRefresh();
-    return res;
-  };
+  const mutate = useCallback(
+    async (args = {}) => {
+      const res = await apiFunction(args);
+      if (!skipRefresh) {
+        triggerSidebarRefresh();
+        triggerTrashRefresh();
+        triggerFavoritesRefresh();
+      }
+      return res;
+    },
+    [apiFunction, skipRefresh, triggerSidebarRefresh, triggerTrashRefresh, triggerFavoritesRefresh],
+  );
 
   return mutate;
 }

@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { useParams, Link } from "react-router-dom";
 import { useTheme } from "@/components/providers/theme-provider";
 
 import { Cover } from "@/components/cover";
 import { Toolbar } from "@/components/toolbar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import Editor from "@/components/editor";
 
 import { api, useMutation, useQuery } from "@/lib/api";
@@ -15,6 +16,8 @@ export const DocumentIdPage = () => {
   const { documentId } = useParams();
   const [editor, setEditor] = useState(null);
   const { resolvedTheme } = useTheme();
+  const saveTimerRef = useRef(null);
+  const pendingContentRef = useRef(null);
 
   const doc = useQuery(api.documents.getById, {
     documentId: documentId,
@@ -22,6 +25,7 @@ export const DocumentIdPage = () => {
 
   const { editorFont, isFontLoading } = useEditorFont({ enabled: true });
   const update = useMutation(api.documents.update);
+  const updateContent = useMutation(api.documents.update, { skipRefresh: true });
 
   useEffect(() => {
     if (!doc) return;
@@ -60,19 +64,47 @@ export const DocumentIdPage = () => {
   const isSmallText = doc?.smallText ?? false;
   const showToc = doc?.showToc ?? true;
 
-  const onChange = (content) => {
-    update({
-      id: documentId,
-      content,
-    });
-  };
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current);
+        if (pendingContentRef.current !== null) {
+          api.documents
+            .update({ id: documentId, content: pendingContentRef.current })
+            .catch(console.error);
+          pendingContentRef.current = null;
+        }
+      }
+    };
+  }, [documentId]);
+
+  const onChange = useCallback(
+    (content) => {
+      pendingContentRef.current = content;
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current);
+      }
+      saveTimerRef.current = setTimeout(() => {
+        const latest = pendingContentRef.current;
+        pendingContentRef.current = null;
+        saveTimerRef.current = null;
+        if (latest !== null) {
+          updateContent({
+            id: documentId,
+            content: latest,
+          });
+        }
+      }, 500);
+    },
+    [documentId, updateContent],
+  );
 
   if (doc === undefined || isFontLoading) {
     return (
       <div>
         <Cover.Skeleton />
-        <div className="mx-auto mt-10 md:max-w-3xl lg:max-w-4xl">
-          <div className="space-y-4 pt-4 pl-8">
+        <div className="mx-auto mt-10 px-4 md:max-w-3xl lg:max-w-4xl">
+          <div className="space-y-4 pt-4 md:pl-8">
             <Skeleton className="h-14 w-1/2" />
             <Skeleton className="h-4 w-4/5" />
             <Skeleton className="h-4 w-2/5" />
@@ -85,8 +117,13 @@ export const DocumentIdPage = () => {
 
   if (doc === null) {
     return (
-      <div className="flex h-full items-center justify-center text-muted-foreground">
-        Not found
+      <div className="flex h-full flex-col items-center justify-center gap-4 px-4 text-center">
+        <p className="text-muted-foreground text-base font-medium">
+          Document not found or you don&apos;t have access.
+        </p>
+        <Button asChild variant="outline" size="sm">
+          <Link to="/documents">Back to workspace</Link>
+        </Button>
       </div>
     );
   }
@@ -95,12 +132,13 @@ export const DocumentIdPage = () => {
     <div className="pb-35">
       <Cover url={doc.coverImage} />
       <div
-        className={`relative mx-auto md:w-[90%] ${
+        className={`relative mx-auto px-2 sm:px-6 md:w-[90%] md:px-0 ${
           !isFullWidth ? "max-w-200" : ""
         }`}
       >
         <Toolbar initialData={doc} editorFont={activeFont} />
         <Editor
+          key={documentId}
           onChange={onChange}
           initialContent={doc.content}
           smallText={isSmallText}

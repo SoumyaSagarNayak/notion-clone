@@ -39,7 +39,7 @@ export const Navbar = ({ isCollapsed, onResetWidth }) => {
 
   return (
     <>
-      <nav className="bg-background dark:bg-dark flex w-full items-center gap-x-2 px-3 py-2">
+      <nav className="bg-background/85 dark:bg-dark/85 border-border/40 flex w-full items-center gap-x-2 border-b px-3 py-2 backdrop-blur-md">
         {isCollapsed && (
           <ActionTooltip label="Open sidebar (Ctrl + \)">
             <button aria-label="Menu" onClick={onResetWidth}>

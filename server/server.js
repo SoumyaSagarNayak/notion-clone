@@ -71,8 +71,8 @@ app.get("/api/user-settings", requireAuth(), async (req, res) => {
     let settings = await dbGet(`SELECT * FROM user_settings WHERE userId = ?`, [userId]);
     if (!settings) {
       // Create default settings row
-      await dbRun(`INSERT INTO user_settings (userId, editorFont, focusMode) VALUES (?, 'font-sans', 0)`, [userId]);
-      settings = { userId, editorFont: "font-sans", focusMode: 0 };
+      await dbRun(`INSERT INTO user_settings (userId, editorFont, focusMode) VALUES (?, 'default', 0)`, [userId]);
+      settings = { userId, editorFont: "default", focusMode: 0 };
     }
     settings.focusMode = !!settings.focusMode;
     res.json(settings);

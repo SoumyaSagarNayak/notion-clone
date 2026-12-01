@@ -15,7 +15,7 @@ import { fontFamilies } from "@/lib/editorFont";
 
 const FONTS = [
   { label: "Default", value: "default" },
-  { label: "Sans", value: "Lora" },
+  { label: "Serif", value: "Lora" },
   { label: "Mono", value: "JetBrains Mono" },
 ];
 
@@ -59,7 +59,7 @@ export const SettingsModal = () => {
                   onClick={() => setEditorFont(option.value)}
                   className={cn(
                     "hover:bg-primary/5 flex flex-1 flex-col items-center gap-1 rounded-md border px-3 py-2 text-sm transition",
-                    editorFont === option.value && "ring-primary ring",
+                    editorFont === option.value && "border-primary bg-primary/5 ring-primary/30 ring-1",
                   )}
                 >
                   <span

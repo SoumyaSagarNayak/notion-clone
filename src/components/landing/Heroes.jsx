@@ -1,8 +1,8 @@
 export const Heroes = () => {
   return (
     <div className="flex max-w-5xl flex-col items-center justify-center">
-      <div className="flex items-center">
-        <div className="relative h-75 w-75 sm:h-87.5 sm:w-87.5 md:h-100 md:w-100">
+      <div className="flex items-center gap-4">
+        <div className="relative h-60 w-60 sm:h-80 sm:w-80 md:h-96 md:w-96">
           <img
             src="/idea.svg"
             className="object-contain size-full dark:hidden"

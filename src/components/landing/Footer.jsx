@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export const Footer = () => {
   return (
-    <footer className="bg-background dark:bg-dark z-50 flex w-full items-center p-4 md:px-6">
+    <footer className="bg-background dark:bg-dark border-border/40 z-50 flex w-full items-center border-t px-4 py-3 sm:px-6 md:px-10">
       <Logo />
       <div className="text-muted-foreground flex w-full items-center justify-end gap-x-1 md:ml-auto">
         <Button asChild variant="ghost" className="text-base">

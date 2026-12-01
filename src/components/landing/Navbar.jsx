@@ -16,8 +16,8 @@ export const Navbar = () => {
   return (
     <nav
       className={cn(
-        "bg-background dark:bg-dark fixed inset-x-0 top-0 z-50 mx-auto flex w-full items-center p-6",
-        scrolled && "border-b shadow-xs",
+        "bg-background/85 dark:bg-dark/85 fixed inset-x-0 top-0 z-50 mx-auto flex w-full items-center px-4 py-3 backdrop-blur-md transition-all duration-200 sm:px-6 md:px-10 md:py-4",
+        scrolled ? "border-b border-border/60 shadow-2xs" : "border-b border-transparent",
       )}
     >
       <Logo />
@@ -27,12 +27,14 @@ export const Navbar = () => {
           {!isLoading && !isAuthenticated && (
             <>
               <SignInButton mode="modal">
-                <Button className="hidden md:block" variant="ghost" size="sm">
-                  Log In
+                <Button variant="ghost" size="sm">
+                  Log in
                 </Button>
               </SignInButton>
               <SignUpButton mode="modal">
-                <Button size="sm">Get S-Notion Free</Button>
+                <Button size="sm" className="hidden sm:inline-flex">
+                  Get S-Notion free
+                </Button>
               </SignUpButton>
             </>
           )}
@@ -40,7 +42,7 @@ export const Navbar = () => {
           {isAuthenticated && !isLoading && (
             <>
               <Button variant="ghost" size="sm" asChild>
-                <Link to="/documents"> Enter S-Notion </Link>
+                <Link to="/documents">Enter S-Notion</Link>
               </Button>
               <UserButton afterSignOutUrl="/" />
             </>

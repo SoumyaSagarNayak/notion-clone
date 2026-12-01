@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useParams, useNavigate } from "react-router-dom";
-import { api, useMutation, useQuery } from "@/lib/api";
+import { api, useMutation } from "@/lib/api";
 import { toast } from "sonner";
 import {
   DropdownMenu,
@@ -38,6 +38,8 @@ export const Item = ({
   onFavorite,
   shortcut,
   showDragHandle = true,
+  createdAt,
+  updatedAt,
   navDrawer,
 }) => {
   const navigate = useNavigate();
@@ -48,11 +50,6 @@ export const Item = ({
   const create = useMutation(api.documents.create);
   const archive = useMutation(api.documents.archive);
   const restore = useMutation(api.documents.restore);
-
-  const document = useQuery(
-    api.documents.getById,
-    id ? { documentId: id } : { documentId: "" },
-  );
 
   const onArchive = (event) => {
     event.stopPropagation();
@@ -119,9 +116,9 @@ export const Item = ({
       role="button"
       style={{ paddingLeft: level ? `${level * 12 + 12}px` : "12px" }}
       className={cn(
-        "group text-muted-foreground hover:bg-primary/5 relative flex min-h-6.75 w-full items-center py-1 pr-3 text-sm font-medium",
-        active && "bg-primary/5 text-primary",
-        navDrawer && !id ? "rounded-full" : "rounded-none",
+        "group text-muted-foreground hover:bg-primary/5 relative flex min-h-7 items-center py-1 pr-3 text-sm font-medium transition-colors duration-150",
+        active && "bg-primary/8 text-primary",
+        navDrawer && !id ? "w-full rounded-full" : "mx-1.5 w-[calc(100%-0.75rem)] rounded-md",
       )}
     >
       <div className="group flex items-center justify-center truncate">
@@ -211,10 +208,8 @@ export const Item = ({
               <div className="space-y-0.5 p-2 text-[.6875rem]">
                 <p className="text-muted-foreground/70">
                   Last edited on{" "}
-                  {document
-                    ? new Date(
-                        document.updatedAt ?? document.createdAt,
-                      ).toLocaleString("en-US", {
+                  {updatedAt || createdAt
+                    ? new Date(updatedAt ?? createdAt).toLocaleString("en-US", {
                         month: "short",
                         day: "numeric",
                         year: "numeric",
@@ -226,8 +221,8 @@ export const Item = ({
                 </p>
                 <p className="text-muted-foreground/70">
                   Created on{" "}
-                  {document
-                    ? new Date(document.createdAt).toLocaleString("en-US", {
+                  {createdAt
+                    ? new Date(createdAt).toLocaleString("en-US", {
                         month: "short",
                         day: "numeric",
                         year: "numeric",

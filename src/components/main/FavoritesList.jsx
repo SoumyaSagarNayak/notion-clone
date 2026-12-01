@@ -57,6 +57,8 @@ export const FavoritesList = ({ navDrawer }) => {
             onExpand={() => onExpand(document.id)}
             isFavorite={document.isFavorite}
             onFavorite={() => onToggleFavorite(document.id)}
+            createdAt={document.createdAt}
+            updatedAt={document.updatedAt}
             showDragHandle={false}
             navDrawer={navDrawer}
           />

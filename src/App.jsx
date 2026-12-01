@@ -76,8 +76,8 @@ export default function App() {
       <AuthInitializer>
         <ThemeProvider>
           <ToasterProvider />
-          <ModalProvider />
           <BrowserRouter>
+            <ModalProvider />
             <Routes>
               {/* Public Landing Page */}
               <Route
