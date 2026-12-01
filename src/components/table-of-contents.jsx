@@ -141,7 +141,7 @@ export const TableOfContents = ({ editor }) => {
                 className={cn(
                   "hover:bg-accent hover:text-accent-foreground text-foreground/80 w-full truncate rounded-sm px-3 py-1 text-left text-sm transition-colors",
                   activeId === heading.id &&
-                    "bg-accent text-accent-foreground font-semibold",
+                  "bg-accent text-accent-foreground font-semibold",
                 )}
               >
                 {heading.text}

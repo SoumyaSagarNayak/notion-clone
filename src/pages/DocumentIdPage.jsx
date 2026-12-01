@@ -132,9 +132,8 @@ export const DocumentIdPage = () => {
     <div className="pb-35">
       <Cover url={doc.coverImage} />
       <div
-        className={`relative mx-auto px-2 sm:px-6 md:w-[90%] md:px-0 ${
-          !isFullWidth ? "max-w-200" : ""
-        }`}
+        className={`relative mx-auto px-2 sm:px-6 md:w-[90%] md:px-0 ${!isFullWidth ? "max-w-200" : ""
+          }`}
       >
         <Toolbar initialData={doc} editorFont={activeFont} />
         <Editor
